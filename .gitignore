@@ -1,0 +1,21 @@
+## .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.nupkg
+
+## Test results
+TestResults/
+coverage/
+
+## Published output
+publish/
+
+## User secrets
+**/appsettings.Development.json
+
+## OS artifacts
+.DS_Store
+Thumbs.db
