@@ -1,0 +1,194 @@
+<Window x:Class="ParentalControlUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Parental Control Panel"
+        Height="520" Width="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="🛡 Parental Control Panel"
+                       FontSize="22" FontWeight="Bold"
+                       Foreground="#007ACC"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Service Status Bar -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16,12"
+                Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="ServiceStatusText"
+                               FontSize="15" FontWeight="Bold"
+                               Margin="0,0,0,4"/>
+                    <TextBlock x:Name="BlockingStatusText"
+                               FontSize="12" Foreground="#666666"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="StartServiceButton"
+                            Content="Start Service"
+                            Width="120" Height="32"
+                            Margin="0,0,8,0"
+                            Click="StartService_Click"/>
+                    <Button x:Name="StopServiceButton"
+                            Content="Stop Service"
+                            Width="120" Height="32"
+                            Background="#DC3545"
+                            Click="StopService_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Controls Panel -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#DDDDDD"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16"
+                    Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Content Blocking"
+                               FontSize="15" FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Toggle adult content blocking on or off."
+                               FontSize="11" Foreground="#888888"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,16"/>
+
+                    <Button x:Name="EnableButton"
+                            Content="✓  Enable Blocking"
+                            Height="38"
+                            Background="#28A745"
+                            Margin="0,0,0,8"
+                            Click="EnableBlocking_Click"/>
+
+                    <Button x:Name="DisableButton"
+                            Content="✗  Disable Blocking"
+                            Height="38"
+                            Background="#FFC107"
+                            Foreground="#333333"
+                            Margin="0,0,0,16"
+                            Click="DisableBlocking_Click"/>
+
+                    <Separator Margin="0,0,0,16"/>
+
+                    <TextBlock Text="Change Password"
+                               FontSize="13" FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="New password:" FontSize="11" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="NewPasswordBox" Height="28" Margin="0,0,0,6"/>
+                    <TextBlock Text="Confirm password:" FontSize="11" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="ConfirmPasswordBox" Height="28" Margin="0,0,0,8"/>
+                    <Button Content="Update Password"
+                            Height="32"
+                            Background="#6C757D"
+                            Click="UpdatePassword_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Statistics Panel -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    BorderBrush="#DDDDDD"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16"
+                    Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Statistics"
+                               FontSize="15" FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Domains blocked:" FontSize="12" Foreground="#444444"/>
+                        <TextBlock x:Name="DomainsBlockedText" Grid.Column="1"
+                                   FontSize="12" FontWeight="Bold" Foreground="#007ACC"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Block activations:" FontSize="12" Foreground="#444444"/>
+                        <TextBlock x:Name="BlockAttemptsText" Grid.Column="1"
+                                   FontSize="12" FontWeight="Bold" Foreground="#007ACC"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Last activated:" FontSize="12" Foreground="#444444"/>
+                        <TextBlock x:Name="LastBlockTimeText" Grid.Column="1"
+                                   FontSize="12" FontWeight="Bold" Foreground="#007ACC"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Service uptime:" FontSize="12" Foreground="#444444"/>
+                        <TextBlock x:Name="UptimeText" Grid.Column="1"
+                                   FontSize="12" FontWeight="Bold" Foreground="#007ACC"/>
+                    </Grid>
+
+                    <Separator Margin="0,8,0,8"/>
+
+                    <Button Content="↻  Refresh Statistics"
+                            Height="32"
+                            Click="Refresh_Click"/>
+
+                    <TextBlock x:Name="StatusMessageText"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,12,0,0"
+                               Foreground="#28A745"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="3"
+                   Text="Parental Control v1.0 — Adult content protection for Windows"
+                   FontSize="10" Foreground="#AAAAAA"
+                   HorizontalAlignment="Center"
+                   Margin="0,12,0,0"/>
+    </Grid>
+</Window>
