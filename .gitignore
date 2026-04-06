@@ -1,0 +1,39 @@
+## .NET / MSBuild
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+*.swp
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+nuget.config
+project.lock.json
+project.fragment.lock.json
+
+## Build output
+publish/
+dist/
+
+## OS artefacts
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Logs & data (generated at runtime – not committed)
+*.log
+blocked_attempts.json
+blocked_attempts.log
+categories.json
+blocklist.txt
+
+## Test results
+TestResults/
+coverage*.xml
+*.coverage
+*.coveragexml
