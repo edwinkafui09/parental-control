@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ParentalControl.Tests/ParentalControl.Tests.csproj" />
+    <Project Path="src/ParentalControlCore/ParentalControlCore.csproj" />
+    <Project Path="src/ParentalControlService/ParentalControlService.csproj" />
+    <Project Path="src/ParentalControlUI/ParentalControlUI.csproj" />
+  </Folder>
+</Solution>
