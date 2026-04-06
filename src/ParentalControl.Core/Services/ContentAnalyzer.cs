@@ -45,7 +45,7 @@ namespace ParentalControl.Core.Services
                     _compiledPatterns.Add(new Regex(pattern,
                         RegexOptions.IgnoreCase | RegexOptions.Compiled));
                 }
-                catch (RegexParseException) { /* skip invalid patterns */ }
+                catch (ArgumentException) { /* skip invalid patterns */ }
             }
         }
 

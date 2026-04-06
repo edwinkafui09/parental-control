@@ -208,7 +208,7 @@ namespace ParentalControl.Core.Services
                     "boundgods.com", "whippedass.com", "dungeon.com",
                     "hogtied.com", "fuckingmachines.com", "publicdisgrace.com",
                     "sexuallybroken.com", "hardcoregangbang.com",
-                    "bangbros.com", "mofos.com", "reality kings.com",
+                    "bangbros.com", "mofos.com",
                     "realitykings.com", "teamskeet.com", "blacked.com",
                     "vixen.com", "tushy.com", "deeper.com",
                     "puretaboo.com", "bangbros.com", "brazzers.com",
@@ -223,7 +223,7 @@ namespace ParentalControl.Core.Services
                     "shemale.xxx", "tgirls.xxx",
                     "gaysex.com", "gaytube.xxx", "naughtydog.xxx",
                     "brokeback.xxx", "cockyboys.com", "seancody.com",
-                    "randyblue.com", "corbin fisher.com", "corbinfisher.com",
+                    "randyblue.com", "corbinfisher.com",
                     "menofmontreal.com", "activeduty.com",
                 },
                 Patterns = new List<string>
