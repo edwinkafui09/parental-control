@@ -8,7 +8,7 @@ namespace ParentalControlCore;
 /// Layer 3: Queries external Safe Browsing APIs to determine whether a URL is safe.
 /// <list type="bullet">
 ///   <item>Google Safe Browsing v4 (requires API key)</item>
-///   <item>Cloudflare DNS-over-HTTPS category lookup (free, no key required)</item>
+///   <item>Cloudflare Family DNS-over-HTTPS (free, no key required – returns NXDOMAIN for adult/malware sites)</item>
 /// </list>
 /// </summary>
 public class SafeBrowsingService
@@ -16,10 +16,6 @@ public class SafeBrowsingService
     private readonly HttpClient _httpClient;
     private readonly string? _googleApiKey;
     private readonly ILogger<SafeBrowsingService>? _logger;
-
-    // Cloudflare blocked-category codes that indicate adult content.
-    // Reference: https://developers.cloudflare.com/1.1.1.1/privacy/
-    private static readonly HashSet<int> AdultCategories = new() { 7, 8, 9, 10, 11 };
 
     public SafeBrowsingService(HttpClient httpClient, string? googleApiKey = null,
         ILogger<SafeBrowsingService>? logger = null)

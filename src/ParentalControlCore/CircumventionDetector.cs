@@ -21,17 +21,6 @@ public class CircumventionDetector
         "hotspotshield", "cyberghost", "privatetunnel",
     };
 
-    // Family-safe DNS resolvers – Cloudflare Family and OpenDNS FamilyShield.
-    private static readonly HashSet<string> ApprovedDnsServers = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "1.1.1.3",    // Cloudflare Family
-        "1.0.0.3",    // Cloudflare Family (secondary)
-        "208.67.222.123", // OpenDNS FamilyShield
-        "208.67.220.123", // OpenDNS FamilyShield
-        "8.8.8.8",    // Google DNS (acceptable fallback)
-        "8.8.4.4",
-    };
-
     private readonly ILogger<CircumventionDetector>? _logger;
     public event EventHandler<string>? CircumventionDetected;
 
